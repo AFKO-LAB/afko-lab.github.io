@@ -1,1 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="AFKO Lab — mini oyunlar, penaltı kapışması ve deney alanı.">
+  <title>AFKO Lab — Oyun Merkezi</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07110f;--panel:#101d19;--panel2:#14231e;--line:#294239;--text:#eef7ef;--muted:#a2b5aa;--gold:#e7c56a;--mint:#73e0b0;--red:#ff7777;--shadow:0 18px 55px #0006}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 0%,#16352a 0,transparent 36%),radial-gradient(ellipse at 85% 25%,#292512 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    button,input{font:inherit} button{cursor:pointer;color:inherit} .wrap{width:min(1120px,calc(100% - 32px));margin:auto} .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,var(--gold),#8d6a25);display:grid;place-items:center;color:#111;font-weight:1000;font-size:20px;box-shadow:0 5px 25px #e7c56a33}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em}.nav{display:flex;gap:9px}.nav button,.secondary,.back{border:1px solid var(--line);background:#ffffff08;padding:9px 14px;border-radius:11px}.nav button:hover,.secondary:hover,.back:hover{background:#ffffff14}
+    main{padding:36px 0 64px}.screen{display:none}.screen.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.eyebrow{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero{padding:48px 0 30px;max-width:760px}.hero h1{font-size:clamp(42px,8vw,78px);line-height:.98;margin:13px 0 18px;letter-spacing:-.055em}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);font-size:18px;max-width:640px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.card{position:relative;overflow:hidden;text-align:left;min-height:230px;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#13231e,#0b1512);box-shadow:var(--shadow);transition:.2s}.card:hover{transform:translateY(-4px);border-color:#73e0b080}.card .icon{font-size:32px}.card h2{margin:18px 0 6px;font-size:22px}.card p{margin:0;color:var(--muted)}.badge{display:inline-block;margin-top:18px;padding:5px 9px;border-radius:99px;background:#73e0b018;color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.06em}.badge.gold{background:#e7c56a18;color:var(--gold)}
+    .pagehead{display:flex;align-items:center;gap:14px;margin-bottom:20px}.pagehead h1{font-size:clamp(26px,4vw,40px);margin:0}.panel{background:linear-gradient(145deg,#12211c,#0d1714);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.gamegrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:18px}.scoreline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.score{font-weight:900;font-size:20px}.score b{color:var(--gold);font-size:25px}.turn{color:var(--mint);font-weight:800;font-size:13px;text-align:right}.pitch-wrap{position:relative}.pitch{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:13px;background:#134b35;touch-action:none;cursor:crosshair}.canvas-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#06100dcc;padding:6px 11px;border-radius:99px;font-size:12px;color:#e5f5e9;pointer-events:none}.side h3{margin:0 0 6px}.side p{color:var(--muted);margin:0 0 14px;font-size:14px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:9px 0 18px}.choice,.action{border:1px solid var(--line);border-radius:11px;background:#ffffff08;padding:10px 8px;font-weight:750}.choice.active{border-color:var(--gold);background:#e7c56a1b;color:var(--gold)}.action{width:100%;background:linear-gradient(110deg,#d9b752,#f0d783);color:#171409;border:0;font-weight:900;padding:12px}.action:disabled{opacity:.5;cursor:not-allowed}.note{font-size:12px!important;color:#82978c!important;margin-top:12px!important}.status{min-height:32px;margin:13px 0;color:var(--gold);font-weight:800}.kbd{display:inline-block;padding:1px 6px;border:1px solid #ffffff35;border-radius:5px;color:#d9e8dd;font-size:12px}.mini-layout{max-width:620px}.reaction-box{margin-top:16px;min-height:220px;width:100%;border:1px solid var(--line);border-radius:18px;background:#14231e;color:var(--text);font-size:22px;font-weight:900}.reaction-box.ready{background:#b53434}.reaction-box.go{background:#15834c}.reaction-box:disabled{cursor:default}.inputrow{display:flex;gap:8px}.inputrow input{min-width:0;flex:1;background:#0a1411;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px}.footer{border-top:1px solid #ffffff12;color:#7f9488;padding:22px 0;font-size:12px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:#13221d;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:780px){.cards{grid-template-columns:1fr}.card{min-height:180px}.gamegrid{grid-template-columns:1fr}.hero{padding-top:32px}.nav button{padding:8px 10px}.topbar{height:66px}.panel{padding:15px}}@media(max-width:420px){.brand small{display:none}.scoreline{align-items:flex-start}.turn{max-width:145px}.canvas-hint{font-size:10px}}
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <div class="brand"><div class="logo">A</div><div>AFKO LAB<small>PLAY · CREATE · REPEAT</small></div></div>
+    <nav class="nav" aria-label="Ana gezinme"><button type="button" data-screen="home">Ana Menü</button><button type="button" data-screen="workshop">Atölye</button></nav>
+  </header>
+  <main class="wrap">
+    <section id="home" class="screen active">
+      <div class="hero"><div class="eyebrow">AFKO LAB oyun merkezi</div><h1>Oyna. Dene.<br><span>Keşfet.</span></h1><p>AFKO Lab'in mini oyun alanına hoş geldin. Bir oyun seç, arkadaşınla aynı ekranda kapış veya yeni deneyler için atölyeye göz at.</p></div>
+      <div class="cards">
+        <button class="card" type="button" data-screen="penalty"><div class="icon">⚽</div><h2>Penaltı Kapışması</h2><p>Perspektifli saha, falsolu şutlar ve kaleci tahmini. İki kişi aynı cihazda sırayla oynar.</p><span class="badge">ŞİMDİ OYNA</span></button>
+        <button class="card" type="button" data-screen="reaction"><div class="icon">⚡</div><h2>Refleks Testi</h2><p>Sinyal yeşile döndüğünde olabildiğince hızlı tepki ver. Erken basarsan tur yanar.</p><span class="badge">ŞİMDİ OYNA</span></button>
+        <button class="card" type="button" data-screen="workshop"><div class="icon">🧪</div><h2>Atölye</h2><p>Yeni oyunlar ve deneyler burada şekilleniyor. AFKO Lab'in sıradaki fikri için beklemede kal.</p><span class="badge gold">YAKINDA</span></button>
+      </div>
+    </section>
+    <section id="penalty" class="screen">
+      <div class="pagehead"><button class="back" type="button" data-screen="home">← Menü</button><div><div class="eyebrow">İki kişilik · Yerel</div><h1>Penaltı Kapışması</h1></div></div>
+      <div class="gamegrid">
+        <div class="panel">
+          <div class="scoreline"><div class="score"><span id="p1name">Oyuncu 1</span> <b id="s1">0</b> — <b id="s2">0</b> <span id="p2name">Oyuncu 2</span></div><div class="turn" id="roundLabel">1 / 10 şut</div></div>
+          <div class="pitch-wrap"><canvas id="pitch" class="pitch" width="900" height="562" aria-label="Penaltı sahası. Şut hedefini seçmek için tıkla."></canvas><div class="canvas-hint">Sahaya tıkla: şut hedefi seç · A/D veya ←/→: yön · Space: şut</div></div>
+          <div class="status" id="gameStatus" aria-live="polite">Kalecinin yönünü seç, ardından şut hedefini belirle.</div>
+        </div>
+        <aside class="panel side">
+          <h3 id="roleTitle">Kaleci tahmini</h3><p id="roleText">Oyuncu 2 kaleci. Kaleci yönünü seç; sonra Oyuncu 1 şut çeksin.</p>
+          <div class="controls" id="directionControls"><button class="choice" data-dir="-1" type="button">← Sol</button><button class="choice active" data-dir="0" type="button">↑ Orta</button><button class="choice" data-dir="1" type="button">Sağ →</button></div>
+          <div class="controls" id="heightControls"><button class="choice active" data-height="low" type="button">Alçak</button><button class="choice" data-height="mid" type="button">Orta</button><button class="choice" data-height="high" type="button">Yüksek</button></div>
+          <button class="action" id="kickButton" type="button">ŞUTU ÇEK · SPACE</button>
+          <button class="secondary" id="resetButton" type="button" style="width:100%;margin-top:9px">Maçı yeniden başlat</button>
+          <p class="note">Her oyuncu 5'er şut kullanır. Önce kaleci yön tahminini yapar, ardından şut atan oyuncu sahada hedef seçer. Dışarı giden şut gol olmaz.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="reaction" class="screen">
+      <div class="pagehead"><button class="back" type="button" data-screen="home">← Menü</button><div><div class="eyebrow">Mini oyun</div><h1>Refleks Testi</h1></div></div>
+      <div class="panel mini-layout"><p>Başlat'a bas ve bekle. Alan yeşile döndüğünde tıkla. Kırmızıdayken basarsan erken başladın demektir.</p><button id="reactionStart" class="action" type="button">BAŞLAT</button><button id="reactionBox" class="reaction-box" type="button" disabled>Başlamak için butona bas</button><div class="status" id="reactionResult" aria-live="polite"></div></div>
+    </section>
+    <section id="workshop" class="screen">
+      <div class="pagehead"><button class="back" type="button" data-screen="home">← Menü</button><div><div class="eyebrow">Geliştirme alanı</div><h1>Atölye</h1></div></div>
+      <div class="panel mini-layout"><div class="icon">🧪</div><h2>Yeni deneyler yolda</h2><p style="color:var(--muted)">AFKO Lab'de sıradaki mini oyunlar ve deneyler burada yayınlanacak. Bu sürüm tarayıcıda çalışan tek dosyalı bir prototiptir; penaltı oyunu yerel, iki kişilik modda oynanır.</p><span class="badge gold">YAKINDA</span><p class="note">Online oda/Firebase modu bu dosyada etkin değil. Gerçek zamanlı oda açmak için Firebase proje yapılandırması ve güvenli Realtime Database kuralları gerekir; yapılandırma bilgileri bu istekte verilmedi.</p></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap">AFKO Lab · Tek dosya prototip · GitHub Pages ile yayınlanmaya hazır</div></footer>
+  <div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  let toastTimer;
+  function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100)}
+  function showScreen(id){$$('.screen').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='penalty') drawPitch()}
+  $$('[data-screen]').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
 
+  // Penalty game: local, two-player, alternating shooter/keeper.
+  const canvas=$('#pitch'), ctx=canvas.getContext('2d');
+  const game={round:0,scores:[0,0],keeperDir:0,targetX:0,targetY:0.5,selected:false,animating:false,ball:null,result:null};
+  const goal={left:.245,right:.755,top:.16,bottom:.49};
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  const shooter=()=>game.round%2===0?0:1;
+  const keeper=()=>1-shooter();
+  const dirName=d=>d<0?'sol':d>0?'sağ':'orta';
+  function setDir(d){game.keeperDir=d;$$('[data-dir]').forEach(b=>b.classList.toggle('active',Number(b.dataset.dir)===d));drawPitch()}
+  $$('[data-dir]').forEach(b=>b.addEventListener('click',()=>setDir(Number(b.dataset.dir))));
+  $$('[data-height]').forEach(b=>b.addEventListener('click',()=>{$$('[data-height]').forEach(x=>x.classList.toggle('active',x===b));game.targetY=b.dataset.height==='low'?.78:b.dataset.height==='high'?.22:.5;game.selected=true;drawPitch()}));
+  function updateGameUI(){const names=['Oyuncu 1','Oyuncu 2'];$('#s1').textContent=game.scores[0];$('#s2').textContent=game.scores[1];$('#roundLabel').textContent=game.round>=10?'Maç tamamlandı':`${game.round+1} / 10 şut`;$('#roleTitle').textContent=game.round>=10?'Maç tamamlandı':`${names[keeper()]}: kaleci tahmini`;$('#roleText').textContent=game.round>=10?'Skoru sıfırlayarak yeni maça başlayabilirsin.':`${names[keeper()]} kaleci. Yön seçildikten sonra ${names[shooter()]} sahada hedef seçip şut çeksin.`;$('#kickButton').disabled=game.animating||game.round>=10;}
+  function drawPitch(){const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+    const grd=ctx.createLinearGradient(0,0,0,h);grd.addColorStop(0,'#1b7149');grd.addColorStop(1,'#0d4c32');ctx.fillStyle=grd;ctx.fillRect(0,0,w,h);
+    // perspective mowing bands
+    for(let i=0;i<8;i++){const y1=h*(.05+i*.12),y2=h*(.05+(i+1)*.12);ctx.fillStyle=i%2?'#ffffff08':'#001b1012';ctx.beginPath();ctx.moveTo(w*.07,y1);ctx.lineTo(w*.93,y1);ctx.lineTo(w*.98,y2);ctx.lineTo(w*.02,y2);ctx.closePath();ctx.fill()}
+    ctx.strokeStyle='#e6f4dfbb';ctx.lineWidth=3;ctx.lineCap='round';
+    // goal and net
+    const gx=w*goal.left,gr=w*goal.right,gy=h*goal.top,gb=h*goal.bottom;
+    ctx.fillStyle='#06120e55';ctx.fillRect(gx,gy,gr-gx,gb-gy);ctx.strokeStyle='#e8f4e8';ctx.lineWidth=8;ctx.strokeRect(gx,gy,gr-gx,gb-gy);
+    ctx.strokeStyle='#d5ead588';ctx.lineWidth=1;for(let i=1;i<12;i++){let x=gx+(gr-gx)*i/12;ctx.beginPath();ctx.moveTo(x,gy);ctx.lineTo(x,gb);ctx.stroke()}for(let i=1;i<6;i++){let y=gy+(gb-gy)*i/6;ctx.beginPath();ctx.moveTo(gx,y);ctx.lineTo(gr,y);ctx.stroke()}
+    // field lines perspective
+    ctx.strokeStyle='#eff8e2a8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w*.06,h*.08);ctx.lineTo(w*.94,h*.08);ctx.moveTo(w*.14,h*.08);ctx.lineTo(w*.29,h*.57);ctx.lineTo(w*.71,h*.57);ctx.lineTo(w*.86,h*.08);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(w*.5,h*.62,w*.14,h*.075,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#f6f7e8';ctx.beginPath();ctx.arc(w*.5,h*.73,5,0,Math.PI*2);ctx.fill();
+    // keeper silhouette
+    const kx=w*(.5+game.keeperDir*.16), ky=h*.405;ctx.fillStyle='#e8c85e';ctx.strokeStyle='#18231c';ctx.lineWidth=3;ctx.beginPath();ctx.arc(kx,ky-h*.07,h*.034,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(kx,ky-h*.035);ctx.lineTo(kx,ky+h*.09);ctx.moveTo(kx,ky+.005*h);ctx.lineTo(kx-w*.07,ky-h*.02);ctx.moveTo(kx,ky+.005*h);ctx.lineTo(kx+w*.07,ky-h*.02);ctx.moveTo(kx,ky+h*.09);ctx.lineTo(kx-w*.045,ky+h*.16);ctx.moveTo(kx,ky+h*.09);ctx.lineTo(kx+w*.045,ky+h*.16);ctx.stroke();
+    // selected aim marker
+    if(game.selected&&!game.animating){const x=w*(goal.left+(goal.right-goal.left)*game.targetX),y=h*(goal.top+(goal.bottom-goal.top)*game.targetY);ctx.strokeStyle='#ffe17a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.moveTo(x-20,y);ctx.lineTo(x+20,y);ctx.moveTo(x,y-20);ctx.lineTo(x,y+20);ctx.stroke()}
+    if(game.ball){const b=game.ball;const x=w*(.5+(b.x-.5)*b.z),y=h*(.74-(.74-b.y)*b.z)-b.lift*h*(1-b.z);const r=4+18*(1-b.z);ctx.fillStyle='#07110f66';ctx.beginPath();ctx.ellipse(x+8,y+r*.8,r*1.35,r*.45,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#222';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(x,y,r*.35,0,Math.PI*2);ctx.fill()}
+  }
+  function pointerAim(e){const r=canvas.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;game.targetX=clamp((px-goal.left)/(goal.right-goal.left),.04,.96);game.targetY=clamp((py-goal.top)/(goal.bottom-goal.top),.08,.92);game.selected=true;drawPitch()}
+  canvas.addEventListener('pointerdown',e=>{if(!game.animating&&game.round<10){pointerAim(e);canvas.setPointerCapture?.(e.pointerId)}});
+  function kick(){if(game.animating||game.round>=10)return;if(!game.selected){game.targetX=.5;game.targetY=.5;game.selected=true}game.animating=true;$('#gameStatus').textContent='Şut çekiliyor…';updateGameUI();const inside=game.targetX>.035&&game.targetX<.965&&game.targetY>.03&&game.targetY<.97;const targetLane=game.targetX<.34?-1:game.targetX>.66?1:0;const save=inside&&Math.abs(targetLane-game.keeperDir)===0&&game.targetY>.29;game.ball={x:game.targetX,y:.72,z:0,lift:game.targetY<.35?.20:game.targetY<.65?.08:0};let start=null;
+    function frame(ts){if(!start)start=ts;const p=clamp((ts-start)/850,0,1);game.ball.z=p;game.ball.x=game.targetX+Math.sin(p*Math.PI)*.05*(game.keeperDir===0?1:game.keeperDir);game.ball.y=.72+(game.targetY-.72)*p;drawPitch();if(p<1)requestAnimationFrame(frame);else{game.ball=null;game.animating=false;const who=shooter();let msg;if(!inside){msg='AUT! Şut kaleyi bulmadı.'}else if(save){msg='KURTARIŞ! Kaleci doğru köşeyi tahmin etti.'}else{game.scores[who]++;msg=`GOL! ${who===0?'Oyuncu 1':'Oyuncu 2'} skoru buldu.`}game.round++;$('#gameStatus').textContent=msg;updateGameUI();drawPitch();if(game.round>=10){const final=game.scores[0]===game.scores[1]?'Berabere!':`${game.scores[0]>game.scores[1]?'Oyuncu 1':'Oyuncu 2'} kazandı!`;setTimeout(()=>{$('#gameStatus').textContent=`Maç bitti · ${final} (${game.scores[0]}–${game.scores[1]})`},650)}else{game.selected=false;setDir(0);$$('[data-height]').forEach(x=>x.classList.toggle('active',x.dataset.height==='mid'));game.targetY=.5;setTimeout(()=>{if(!game.animating)$('#gameStatus').textContent=`${shooter()===0?'Oyuncu 1':'Oyuncu 2'} şut atacak. Kaleci tahminini yapıp hedefi seç.`},1050)}}}
+    requestAnimationFrame(frame);
+  }
+  $('#kickButton').addEventListener('click',kick);
+  $('#resetButton').addEventListener('click',()=>{game.round=0;game.scores=[0,0];game.selected=false;game.animating=false;game.ball=null;game.targetX=.5;game.targetY=.5;setDir(0);$('#gameStatus').textContent='Kalecinin yönünü seç, ardından şut hedefini belirle.';updateGameUI();drawPitch()});
+  window.addEventListener('keydown',e=>{if(!$('#penalty').classList.contains('active'))return;if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')setDir(-1);if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')setDir(1);if(e.key==='ArrowUp'||e.key.toLowerCase()==='w')setDir(0);if(e.key===' '||e.key==='Enter')kick()});
+  updateGameUI();drawPitch();
+
+  // Reaction mini-game.
+  let reactionTimer=null,reactionStarted=0,reactionState='idle';const box=$('#reactionBox');
+  $('#reactionStart').addEventListener('click',()=>{clearTimeout(reactionTimer);reactionState='waiting';box.disabled=false;box.className='reaction-box ready';box.textContent='BEKLE…';$('#reactionResult').textContent='';const delay=1200+Math.random()*3500;reactionTimer=setTimeout(()=>{reactionState='go';reactionStarted=performance.now();box.className='reaction-box go';box.textContent='ŞİMDİ TIKLA!'},delay)});
+  box.addEventListener('click',()=>{if(reactionState==='waiting'){clearTimeout(reactionTimer);reactionState='idle';box.disabled=true;box.className='reaction-box';box.textContent='Erken bastın!';$('#reactionResult').textContent='Bir tur daha denemek için Başlat’a bas.'}else if(reactionState==='go'){const ms=Math.round(performance.now()-reactionStarted);reactionState='idle';box.disabled=true;box.className='reaction-box';box.textContent=`${ms} ms`;$('#reactionResult').textContent=ms<220?'Şimşek gibisin!':ms<350?'Güzel refleks!':'Bir tur daha dene, daha da hızlanabilirsin.'}});
+})();
+</script>
+</body>
+</html>
