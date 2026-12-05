@@ -1,65 +1,457 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07110f"><meta name="description" content="AFKO Lab Futbol Parti Kupası — dört kişilik tahta oyunu ve futbol mini oyunları."><title>AFKO Lab — Futbol Parti Kupası</title>
-<style>
-:root{color-scheme:dark;--bg:#07110f;--panel:#101d19;--line:#294239;--text:#eef7ef;--muted:#a2b5aa;--gold:#e7c56a;--mint:#73e0b0;--blue:#80b9ff;--rose:#ff8d8d;--shadow:0 18px 55px #0006}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 0%,#16352a 0,transparent 36%),radial-gradient(ellipse at 85% 25%,#292512 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,select{font:inherit}button{cursor:pointer;color:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,var(--gold),#8d6a25);display:grid;place-items:center;color:#111;font-size:20px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em}.nav{display:flex;gap:8px}.nav button,.secondary,.back{border:1px solid var(--line);background:#ffffff08;padding:9px 13px;border-radius:11px}.nav button:hover,.secondary:hover,.back:hover{background:#ffffff14}main{padding:32px 0 58px}.screen{display:none}.screen.active{display:block;animation:fade .22s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.eyebrow{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero{padding:39px 0 26px;max-width:780px}.hero h1{font-size:clamp(42px,8vw,78px);line-height:.98;margin:13px 0 17px;letter-spacing:-.055em}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);font-size:18px;max-width:680px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}.card{min-height:212px;padding:22px;text-align:left;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#13231e,#0b1512);box-shadow:var(--shadow);transition:.18s}.card:hover{transform:translateY(-3px);border-color:#73e0b080}.card.featured{border-color:#9c803a;background:linear-gradient(145deg,#262417,#102019)}.card .icon{font-size:31px}.card h2{margin:13px 0 6px;font-size:21px}.card p{margin:0;color:var(--muted)}.badge{display:inline-block;margin-top:15px;padding:5px 9px;border-radius:99px;background:#73e0b018;color:var(--mint);font-size:11px;font-weight:800}.badge.gold{background:#e7c56a18;color:var(--gold)}.pagehead{display:flex;align-items:center;gap:14px;margin-bottom:18px}.pagehead h1{font-size:clamp(25px,4vw,38px);margin:0}.panel{background:linear-gradient(145deg,#12211c,#0d1714);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.action{border:0;border-radius:11px;background:linear-gradient(110deg,#d9b752,#f0d783);color:#171409;font-weight:900;padding:12px 15px}.action:disabled{opacity:.5;cursor:not-allowed}.secondary{padding:10px 13px}.status{min-height:27px;margin:12px 0;color:var(--gold);font-weight:750}.muted{color:var(--muted)}.footer{border-top:1px solid #ffffff12;color:#82958a;padding:20px 0;font-size:12px}.board-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:16px}.board-shell{padding:12px;border-radius:16px;background:#081713;border:1px solid var(--line)}.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(7,minmax(47px,1fr));gap:5px;min-height:420px}.tile{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3px;border:1px solid #ffffff15;border-radius:9px;background:#14251e;font-size:9px;color:#d4e4d7}.tile .n{font-weight:900;font-size:11px;color:var(--gold)}.tile.mini{background:#164a39;border-color:#37a97d}.tile.cup{background:#4b3b16;border-color:#a6893a}.tile.cardtile{background:#38254a;border-color:#805a9b}.tile.transfer{background:#16334b;border-color:#437da2}.pawns{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.pawn{width:13px;height:13px;border-radius:50%;border:1px solid #09110e;font-size:9px;display:grid;place-items:center;color:#08110e;font-weight:1000}.center-board{grid-column:2/7;grid-row:2/7;border:1px dashed #ffffff20;border-radius:15px;background:radial-gradient(ellipse,#16372a,#0c1914);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}.center-board strong{font-size:clamp(20px,4vw,32px);color:var(--gold)}.turn-pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--mint);font-weight:800;font-size:12px}.player-list{display:grid;gap:7px;margin:12px 0}.player-row{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid #ffffff10;border-radius:10px;background:#ffffff04}.player-row.current{border-color:var(--gold);background:#e7c56a10}.player-row .info{flex:1}.player-row small{display:block;color:var(--muted)}.player-row b{color:var(--gold)}.dice{font-size:55px;line-height:1;margin:7px}.setup-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}.setup-row select,.target-select{background:#0b1712;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px}.legend{display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:9px}.legend span{display:inline-flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.inventory{border-top:1px solid #ffffff15;margin-top:12px;padding-top:12px}.inventory h3{margin:0 0 8px;font-size:14px}.item-row{display:flex;gap:7px;flex-wrap:wrap}.item-button{border:1px solid var(--line);background:#ffffff08;border-radius:9px;padding:8px 9px;text-align:left;font-size:12px}.item-button:hover{border-color:var(--mint)}.item-button:disabled{opacity:.4;cursor:not-allowed}.item-button small{display:block;color:var(--muted)}.target-select{width:100%;margin-top:8px}.modal-backdrop{position:fixed;inset:0;background:#020806dd;display:none;place-items:center;padding:16px;z-index:10}.modal-backdrop.open{display:grid}.modal{width:min(620px,100%);max-height:min(90vh,760px);overflow:auto;background:linear-gradient(145deg,#14251e,#0a1511);border:1px solid #426453;border-radius:19px;padding:19px;box-shadow:0 24px 90px #000b}.modal h2{margin:4px 0}.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.mini-area{position:relative;min-height:270px;margin:13px 0;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#236846,#0d3527 63%,#092218);touch-action:manipulation}.goal-frame{position:absolute;width:72%;height:68%;left:14%;top:12%;border:7px solid #ecf5e9;border-bottom-width:5px;box-shadow:inset 0 0 0 1px #fff5;background:repeating-linear-gradient(90deg,transparent 0 10%,#ffffff12 10.2% 10.6%),repeating-linear-gradient(0deg,transparent 0 12%,#ffffff12 12.2% 12.7%)}.game-target{position:absolute;width:50px;height:50px;border:4px solid #f1d56f;border-radius:50%;background:#df554b;box-shadow:0 0 22px #ffc44d;transform:translate(-50%,-50%);z-index:2}.game-ball{position:absolute;width:58px;height:58px;border:0;border-radius:50%;background:#f4f1dc;color:#17221a;font-size:34px;box-shadow:0 5px 20px #0008;transform:translate(-50%,-50%);z-index:2;touch-action:manipulation}.mini-stats{display:flex;gap:8px}.mini-stats span{flex:1;text-align:center;border:1px solid var(--line);border-radius:9px;padding:7px;color:var(--muted)}.mini-stats b{color:var(--gold);font-size:18px}.game-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.choice-btn{text-align:left;padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff07}.choice-btn:hover{border-color:var(--mint)}.choice-btn b{display:block;color:var(--gold);font-size:16px}.choice-btn small{color:var(--muted)}.rules{font-size:13px;color:var(--muted)}[hidden]{display:none!important}
-@media(max-width:800px){.cards{grid-template-columns:1fr}.card{min-height:155px}.board-layout{grid-template-columns:1fr}.board{min-height:370px;grid-template-rows:repeat(7,minmax(39px,1fr))}.tile{font-size:8px}.hero{padding-top:25px}}@media(max-width:430px){.wrap{width:calc(100% - 20px)}.topbar{height:64px}.brand small{display:none}.board{gap:3px;min-height:315px;grid-template-rows:repeat(7,minmax(34px,1fr))}.tile .n{font-size:9px}.pawn{width:11px;height:11px;font-size:8px}.panel{padding:13px}.nav button{padding:7px 9px}.mini-area{min-height:245px}}
-</style>
+    <meta charset="UTF-8">
+    <title>AFKO Lab - Futbol Parti ve Derbi Şamarı</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: 11; color: 255; font-family: Arial, sans-serif; }
+        .screen { display: none; padding: 20; min-height: 600; }
+        .active { display: block; }
+        .row { display: flex; gap: 12; flex-wrap: wrap; justify-content: center; }
+        .card { background: 30; border: 2 solid 215; border-radius: 12; padding: 18; width: 260; cursor: pointer; }
+        .btn { padding: 10; margin: 4; border: 0; border-radius: 8; font-weight: bold; cursor: pointer; background: 215; color: 15; }
+        .btn-alt { background: 50; color: 255; }
+        .board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6; max-width: 720; margin: 16 auto; }
+        .tile { background: 28; border: 1 solid 90; border-radius: 8; padding: 8; min-height: 76; font-size: 12; }
+        .tokens { margin-top: 6; display: flex; gap: 3; flex-wrap: wrap; }
+        .tok { width: 14; height: 14; border-radius: 50; display: inline-block; text-align: center; line-height: 14; font-size: 10; font-weight: bold; color: 0; }
+        .p0 { background: 255; }
+        .p1 { background: 100; }
+        .p2 { background: 220; }
+        .p3 { background: 180; }
+        .box { max-width: 720; margin: 12 auto; background: 24; border: 1 solid 80; border-radius: 10; padding: 14; }
+        .slap-area { display: flex; justify-content: space-around; align-items: center; margin: 16 auto; max-width: 600; background: 35; padding: 20; border-radius: 12; }
+        .fighter { font-size: 20; font-weight: bold; padding: 14; border-radius: 10; background: 55; }
+        .hit { background: 200; }
+        .mini-target { width: 64; height: 64; border-radius: 50; background: 220; color: 0; font-weight: bold; border: 0; cursor: pointer; }
+        .info { margin: 8 auto; max-width: 720; padding: 10; background: 22; border-left: 4 solid 215; }
+    </style>
 </head>
 <body>
-<header class="topbar wrap"><div class="brand"><div class="logo">A</div><div>AFKO LAB<small>FOOTBALL PARTY</small></div></div><nav class="nav" aria-label="Ana gezinme"><button type="button" data-screen="home">Ana Menü</button><button type="button" data-screen="guide">Oyun Rehberi</button></nav></header>
-<main class="wrap">
-<section id="home" class="screen active"><div class="hero"><div class="eyebrow">AFKO Lab · Parti Kupası</div><h1>Zarı at.<br><span>Kupayı kaldır.</span></h1><p>Dört oyunculu futbol partisine katıl! Stadyum tahtasında ilerle, mini oyunlardan kupa ve ödüller kazan, doğru anda avantajlarını kullan.</p></div><div class="cards">
-<button class="card featured" type="button" data-screen="cup"><div class="icon">🏆⚽</div><h2>Futbol Parti Kupası</h2><p>Bot sayısını seç, zar atıp stadyumda ilerle. Kartlar, transferler ve mini oyunlarla kupaya ulaş.</p><span class="badge gold">ANA MOD · 4 OYUNCU</span></button>
-<button class="card" type="button" data-practice="goal"><div class="icon">🥅</div><h2>Şut Zamanlaması</h2><p>Kalede beliren hedefleri 12 saniye içinde vur. Dokunma, fare veya Space/Enter ile şut çek.</p><span class="badge">MİNİ OYUN</span></button>
-<button class="card" type="button" data-practice="juggle"><div class="icon">⚽</div><h2>Top Sektirme</h2><p>Hareket eden topa 12 saniyede olabildiğince çok dokun. Klavye, fare ve dokunmatik destekli.</p><span class="badge">MİNİ OYUN</span></button>
-</div></section>
-<section id="cup" class="screen"><div class="pagehead"><button class="back" type="button" data-screen="home">← Menü</button><div><div class="eyebrow">Stadyum modu · 4 oyuncu</div><h1>Futbol Parti Kupası</h1></div></div>
-<div class="panel" id="setupPanel"><b>Kadro ayarları</b><div class="setup-row"><label for="botCount">Bot sayısı:</label><select id="botCount"><option value="0">0 bot · 4 gerçek oyuncu</option><option value="1">1 bot · 3 gerçek oyuncu</option><option value="2" selected>2 bot · 2 gerçek oyuncu</option><option value="3">3 bot · 1 gerçek oyuncu</option></select><button id="startMatch" class="action" type="button">KUPA MAÇINI BAŞLAT</button></div><div class="rules">Sırayla zar atın ve bitiş çizgisine ulaşın. Mini oyun isabetleri kupa/puan ve eşya kazandırır. Eşyaları kendi sıranda, zar atmadan önce aktif et. İlk bitişe ulaşan kupayı kaldırır; kupa puanı eşitlik bozucu olarak gösterilir.</div></div>
-<div id="boardGame" hidden><div class="board-layout"><div class="panel"><div class="board-shell"><div id="boardGrid" class="board"></div></div><div class="legend"><span><i class="dot" style="background:#37a97d"></i>Mini oyun</span><span><i class="dot" style="background:#a6893a"></i>Kupa/Boost</span><span>🃏 Kart/Ceza</span><span>🔄 Şans/Transfer</span><span>🏁 Bitiş</span></div></div><aside class="panel"><div id="turnPill" class="turn-pill">Maç başlıyor</div><div id="diceDisplay" class="dice" aria-live="polite">🎲</div><div id="boardStatus" class="status" aria-live="polite">Zar atmaya hazır.</div><button id="rollButton" class="action" type="button" style="width:100%">🎲 ZAR AT</button><div class="inventory"><h3 id="inventoryTitle">Aktif oyuncu eşyaları</h3><div id="inventoryButtons" class="item-row"></div><select id="slowTarget" class="target-select" aria-label="Yavaşlatılacak rakibi seç"></select></div><div id="playersList" class="player-list"></div><button id="newMatch" class="secondary" type="button" style="width:100%">Yeni kadro ayarla</button></aside></div></div>
-</section>
-<section id="guide" class="screen"><div class="pagehead"><button class="back" type="button" data-screen="home">← Menü</button><div><div class="eyebrow">Kurallar</div><h1>Oyun Rehberi</h1></div></div><div class="panel"><h2>Futbol Parti Kupası</h2><p class="muted">Toplam dört oyuncu vardır. Maç ayarından 0–3 bot seçerek insan ve bot oyuncu sayısını ayarlarsın. Herkes aynı cihazda sırayla oynar. Zar, oyuncuyu stadyum çevresinde ilerletir; bitişe ulaşan kupayı kazanır.</p><h2>Kareler ve eşyalar</h2><p class="muted">🥅 <b>Mini Oyun:</b> Şut Zamanlaması veya Top Sektirme oyna. 3+ isabet kupa puanı ve eşya kazandırır. 🏆 <b>Kupa/Boost:</b> puan veya Altın Krampon. 🃏 <b>Kart/Ceza:</b> eşya çek veya birkaç kare geri git. 🔄 <b>Şans/Transfer:</b> kupa puanı, eşya çalma ya da rakibi yavaşlatma.</p><p class="muted"><b>Altın Krampon</b> sonraki zara +2 verir; <b>Çift Zar</b> atılan zarı ikiyle çarpar; <b>Rakip Yavaşlatma</b> seçilen rakibin sonraki adımından 2 çıkarır. Eşyaları tahtadaki Aktif Oyuncu Eşyaları bölümünden sıran geldiğinde ve zar atmadan önce kullan.</p><h2>Kontroller</h2><p class="muted">Enter veya Space: zar at / mini oyunda şut-dokunuş. A/D veya Sol/Sağ ok: mini oyunda nişanı sağa-sola kaydır. Hedefe tıklama veya dokunma da çalışır. Kısayollar yalnızca ilgili oyun veya ekran aktifken işler.</p></div></section>
-</main><footer class="footer"><div class="wrap">AFKO Lab · Futbol Parti Kupası · Tek dosyalı, GitHub Pages uyumlu oyun</div></footer>
-<div id="miniModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">Mini oyun</div><h2 id="modalTitle">Oyun seç</h2></div><button id="closeModal" class="secondary" type="button" aria-label="Kapat">✕</button></div><div id="choiceView"><p id="choicePrompt" class="muted">Bir futbol mini oyunu seç.</p><div class="game-choice"><button class="choice-btn" type="button" data-minigame="goal"><b>🥅 Şut Zamanlaması</b><small>Beliren kaleci/hedefe vur</small></button><button class="choice-btn" type="button" data-minigame="juggle"><b>⚽ Top Sektirme</b><small>Hareket eden topu yakala</small></button></div></div><div id="activeGameView" hidden><div class="mini-stats"><span>İsabet<b id="miniScore">0</b></span><span>Süre<b id="miniTime">12</b></span></div><div id="miniArea" class="mini-area"><div id="goalFrame" class="goal-frame"></div><button id="miniTarget" class="game-target" type="button" aria-label="Kaledeki hedef"></button><button id="miniBall" class="game-ball" type="button" aria-label="Futbol topu" hidden>⚽</button></div><div class="status" id="miniStatus" aria-live="polite">Hedefe vur!</div></div><div id="resultView" hidden><p id="miniResult" class="status"></p><button id="continueButton" class="action" type="button">DEVAM ET</button></div></div></div>
-<script>
-(()=>{'use strict';
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-let modalCallback=null,miniTimer=null,moveTimer=null,miniScore=0,miniRemaining=12,miniKind='',miniRunning=false,practiceMode=false,botTimer=null,finishTimer=null,aimX=.5;
-function showScreen(id){$$('.screen').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo({top:0,behavior:'smooth'})}$$('[data-screen]').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
-// Stadyum çevresindeki 24 karelik parkur.
-const path=[];for(let c=0;c<7;c++)path.push([0,c]);for(let r=1;r<7;r++)path.push([r,6]);for(let c=5;c>=0;c--)path.push([6,c]);for(let r=5;r>=1;r--)path.push([r,0]);
-const colors=['#73e0b0','#e7c56a','#80b9ff','#ff8d8d'],icons=['A','B','C','D'],diceFaces=['⚀','⚁','⚂','⚃','⚄','⚅'];let players=[],current=0,matchActive=false,turnLocked=false;
-const types={4:'mini',9:'cup',12:'card',15:'transfer',19:'mini',22:'cup'};
-function tileType(i){return types[i]||'plain'}function itemName(item){return item==='boot'?'🥾 Altın Krampon':item==='double'?'🎲 Çift Zar':'🧊 Yavaşlatma'}
-function renderBoard(){const grid=$('#boardGrid');grid.innerHTML='';const byPos=new Map();players.forEach((p,i)=>{const pos=Math.min(p.pos,23);if(!byPos.has(pos))byPos.set(pos,[]);byPos.get(pos).push(i)});path.forEach(([r,c],i)=>{const type=tileType(i),cell=document.createElement('div');cell.className='tile '+(type==='mini'?'mini':type==='cup'?'cup':type==='card'?'cardtile':type==='transfer'?'transfer':'');cell.style.gridRow=String(r+1);cell.style.gridColumn=String(c+1);const names={mini:'🥅 MİNİ',cup:'🏆 KUPA',card:'🃏 KART',transfer:'🔄 ŞANS'};cell.innerHTML=`<span class="n">${i===0?'START':names[type]||i}</span><div class="pawns"></div>`;(byPos.get(i)||[]).forEach(pi=>{const pawn=document.createElement('span');pawn.className='pawn';pawn.style.background=colors[pi];pawn.textContent=icons[pi];pawn.title=players[pi].name;cell.querySelector('.pawns').append(pawn)});grid.append(cell)});const center=document.createElement('div');center.className='center-board';center.style.gridColumn='2/7';center.style.gridRow='2/7';center.innerHTML='<strong>🏆 AFKO CUP</strong><span class="muted">Sahanın çevresinde ilerle · bitiş 24</span><span class="turn-pill" style="margin-top:9px">4 oyuncu · mini oyun · ödüller</span>';grid.append(center);renderPlayers();renderInventory()}
-function renderPlayers(){const list=$('#playersList');list.innerHTML='';players.forEach((p,i)=>{const row=document.createElement('div');row.className='player-row'+(matchActive&&i===current?' current':'');const inv=p.items.map(itemName).join(', ')||'eşya yok';row.innerHTML=`<span class="pawn" style="background:${colors[i]}">${icons[i]}</span><div class="info"><b>${p.name}</b><small>${p.bot?'Bot':'Oyuncu'} · Kare ${Math.min(p.pos,24)}/24 · 🏆 ${p.cups} kupa · ${inv}</small></div>`;list.append(row)});$('#turnPill').textContent=matchActive?`Sıra: ${players[current].name}${players[current].bot?' · BOT':''}`:'Maç hazır'}
-function renderInventory(){const holder=$('#inventoryButtons');holder.innerHTML='';const p=players[current];$('#inventoryTitle').textContent=p?`${p.name} · eşyalar (zar öncesi)`:'Aktif oyuncu eşyaları';const targets=$('#slowTarget');targets.innerHTML='';players.forEach((op,i)=>{if(i!==current){const option=document.createElement('option');option.value=String(i);option.textContent=op.name;targets.append(option)}});if(!p)return;['boot','double','slow'].forEach(item=>{const count=p.items.filter(x=>x===item).length,b=document.createElement('button');b.type='button';b.className='item-button';b.disabled=!matchActive||turnLocked||p.bot||count===0;b.innerHTML=`${itemName(item)}<small>${count?`x${count} · kullan`:'yok'}</small>`;b.addEventListener('click',()=>useItem(item));holder.append(b)})}
-function setStatus(text){$('#boardStatus').textContent=text}
-function startMatch(){clearTimeout(botTimer);clearTimeout(finishTimer);const bots=Number($('#botCount').value);players=Array.from({length:4},(_,i)=>({name:i<4-bots?`Oyuncu ${i+1}`:`Bot ${i-(4-bots)+1}`,bot:i>=4-bots,pos:0,cups:0,items:[]}));current=0;matchActive=true;turnLocked=false;$('#setupPanel').hidden=true;$('#boardGame').hidden=false;$('#rollButton').disabled=false;$('#diceDisplay').textContent='🎲';setStatus('Maç başladı. Oyuncu 1 zar atsın!');renderBoard();}
-$('#startMatch').addEventListener('click',startMatch);$('#newMatch').addEventListener('click',()=>{clearTimeout(botTimer);clearTimeout(finishTimer);matchActive=false;turnLocked=false;$('#boardGame').hidden=true;$('#setupPanel').hidden=false;showScreen('cup')});
-function nextTurn(){if(!matchActive)return;turnLocked=false;current=(current+1)%4;renderPlayers();if(players[current].bot){$('#rollButton').disabled=true;renderInventory();setStatus(`${players[current].name} düşünüyor…`);botTimer=setTimeout(botTurn,750)}else{$('#rollButton').disabled=false;renderInventory();setStatus(`${players[current].name}, sıran sende. Eşyan varsa kullan veya zar at.`)}}
-function useItem(item){if(!matchActive||turnLocked)return;const p=players[current],idx=p.items.indexOf(item);if(idx<0)return;p.items.splice(idx,1);if(item==='boot'){p.bootBonus=(p.bootBonus||0)+2;setStatus(`${p.name} Altın Krampon kullandı: sonraki zarına +2 kare!`)}else if(item==='double'){p.doubleNext=true;setStatus(`${p.name} Çift Zar kullandı: bu zar ikiyle çarpılacak!`)}else{const victim=Number($('#slowTarget').value),op=players[victim];if(!op){p.items.push(item);return}op.slowNext=(op.slowNext||0)+2;setStatus(`${p.name}, ${op.name} oyuncusunu yavaşlattı: sonraki turunda 2 kare eksik ilerleyecek.`)}renderPlayers();renderInventory()}
-function rollDice(){if(!matchActive||turnLocked||players[current].bot)return;doRoll()};$('#rollButton').addEventListener('click',rollDice);
-function doRoll(){if(!matchActive||turnLocked)return;turnLocked=true;const p=players[current],rolled=1+Math.floor(Math.random()*6),boost=p.bootBonus||0,doubled=!!p.doubleNext;p.bootBonus=0;p.doubleNext=false;let steps=(rolled+boost)*(doubled?2:1);if(p.slowNext){steps=Math.max(1,steps-p.slowNext);setStatus(`${p.name} rakip yavaşlatması yüzünden ${p.slowNext} kare kaybetti.`);p.slowNext=0}$('#diceDisplay').textContent=`${diceFaces[rolled-1]}${boost?` + ${boost}👟`:''}${doubled?' ×2':''}`;$('#rollButton').disabled=true;const from=p.pos;p.pos=Math.min(24,p.pos+steps);renderBoard();setStatus(`${p.name}: zar ${rolled}${boost?` + boost ${boost}`:''}${doubled?' ×2':''} → ${Math.max(0,p.pos-from)} kare ilerledi.`);finishTimer=setTimeout(resolveLanding,500)}
-function botTurn(){if(!matchActive||!players[current]?.bot||turnLocked)return;const p=players[current];if(p.items.includes('boot')&&Math.random()<.75)useItem('boot');if(p.items.includes('double')&&Math.random()<.3)useItem('double');if(p.items.includes('slow')&&players.some((op,i)=>i!==current&&op.pos>p.pos)&&Math.random()<.5){const victim=players.map((op,i)=>({op,i})).filter(x=>x.i!==current).sort((a,b)=>b.op.pos-a.op.pos)[0];$('#slowTarget').value=String(victim.i);useItem('slow')}doRoll()}
-function resolveLanding(){if(!matchActive)return;const p=players[current];if(p.pos>=24){matchActive=false;turnLocked=false;p.cups+=3;renderBoard();$('#rollButton').disabled=true;setStatus(`🏆 ${p.name} kupayı kazandı! ${p.cups} kupa puanıyla şampiyon!`);return}const type=tileType(p.pos);if(type==='mini'){if(p.bot){setStatus(`${p.name} mini oyunda…`);botTimer=setTimeout(()=>awardMini(2+Math.floor(Math.random()*5),`${p.name} otomatik oynadı`),900)}else{turnLocked=false;renderInventory();openChoice(`${p.name} mini oyun karesine geldi! Oyun seç.`)}}else if(type==='cup'){const reward=Math.random()<.55?'boot':'cups';if(reward==='boot'){p.items.push('boot');setStatus(`🏆 Altın Krampon! ${p.name} sonraki zarına +2 kare kazandı.`)}else{p.cups+=2;setStatus(`🏆 Kupa karesi! ${p.name} +2 kupa puanı kazandı.`)}renderBoard();endTurnAfterPause()}else if(type==='card'){if(Math.random()<.72){const item=['boot','double','slow'][Math.floor(Math.random()*3)];p.items.push(item);setStatus(`🃏 Şans kartı: ${p.name} ${itemName(item)} kazandı.`)}else{p.pos=Math.max(0,p.pos-2);setStatus(`🟥 Ceza kartı! ${p.name} 2 kare geri gitti.`)}renderBoard();endTurnAfterPause()}else if(type==='transfer'){resolveTransfer(p)}else{setStatus(`${p.name} boş karede. Sıra değişiyor.`);endTurnAfterPause()}}
-function resolveTransfer(p){const roll=Math.random();if(roll<.34){p.cups+=1;setStatus(`🔄 Başarılı transfer! ${p.name} +1 kupa puanı kazandı.`)}else if(roll<.67){const rivals=players.map((x,i)=>({x,i})).filter(x=>x.i!==current&&x.x.items.length);if(rivals.length){const rival=rivals[Math.floor(Math.random()*rivals.length)],item=rival.x.items.pop();p.items.push(item);setStatus(`🔄 Transfer tamam! ${p.name}, ${rival.x.name} oyuncusundan ${itemName(item)} aldı.`)}else{p.items.push('slow');setStatus(`🔄 Transfer pazarlığı: ${p.name} Rakip Yavaşlatma kazandı.`)}}else{const rival=players.map((x,i)=>({x,i})).filter(x=>x.i!==current).sort((a,b)=>b.x.pos-a.x.pos)[0];if(rival){rival.x.slowNext=(rival.x.slowNext||0)+2;setStatus(`🔄 Taktik faul! ${rival.x.name} sonraki turunda 2 kare yavaşlayacak.`)}}renderBoard();endTurnAfterPause()}
-function awardMini(score,label){if(!matchActive)return;const p=players[current];if(score>=3){p.cups+=2;p.items.push('boot');if(Math.random()<.45)p.items.push('double');setStatus(`${label}: ${score} isabet! +2 kupa, Altın Krampon${p.items.includes('double')?' ve Çift Zar':''} kazandın.`)}else{p.cups+=1;setStatus(`${label}: ${score} isabet. +1 kupa puanı kazandın.`)}renderBoard();endTurnAfterPause()}
-function endTurnAfterPause(){turnLocked=true;renderInventory();finishTimer=setTimeout(nextTurn,950)}
-// Mini oyun modalı ve serbest pratik aynı oyunları kullanır.
-const modal=$('#miniModal'),target=$('#miniTarget'),ball=$('#miniBall'),miniArea=$('#miniArea');function openModal(){modal.classList.add('open');document.body.style.overflow='hidden'}function hideModal(){modal.classList.remove('open');document.body.style.overflow='';clearInterval(miniTimer);clearInterval(moveTimer);miniRunning=false}
-function openChoice(prompt){practiceMode=false;modalCallback=(score,label)=>awardMini(score,label);$('#modalEyebrow').textContent='Tahta mini oyunu';$('#modalTitle').textContent='Futbol mini oyunu';$('#choicePrompt').textContent=prompt;$('#choiceView').hidden=false;$('#activeGameView').hidden=true;$('#resultView').hidden=true;$('#closeModal').hidden=false;openModal()}
-function startMini(kind,practice=false){clearInterval(miniTimer);clearInterval(moveTimer);miniKind=kind;miniScore=0;miniRemaining=12;aimX=.5;miniRunning=true;practiceMode=practice;$('#choiceView').hidden=true;$('#activeGameView').hidden=false;$('#resultView').hidden=true;$('#closeModal').hidden=true;$('#modalEyebrow').textContent=practice?'Serbest oyun':'Tahta mini oyunu';$('#modalTitle').textContent=kind==='goal'?'🥅 Şut Zamanlaması':'⚽ Top Sektirme';$('#miniScore').textContent='0';$('#miniTime').textContent='12';$('#miniStatus').textContent=kind==='goal'?'Hedefe tıkla veya nişanı kaydırıp Space/Enter bas!':'Hareket eden topa dokun veya Space/Enter bas!';target.hidden=kind!=='goal';$('#goalFrame').hidden=kind!=='goal';ball.hidden=kind!=='juggle';openModal();placeMiniObject();moveTimer=setInterval(placeMiniObject,kind==='goal'?820:620);miniTimer=setInterval(()=>{miniRemaining--;$('#miniTime').textContent=miniRemaining;if(miniRemaining<=0)endMini()},1000)}
-function placeMiniObject(){if(!miniRunning)return;const r=miniArea.getBoundingClientRect(),el=miniKind==='goal'?target:ball,pad=34;let x,y;if(miniKind==='goal'){x=r.width*(.20+Math.random()*.60);y=r.height*(.24+Math.random()*.48)}else{x=pad+Math.random()*Math.max(1,r.width-pad*2);y=pad+Math.random()*Math.max(1,r.height-pad*2)}el.style.left=`${x}px`;el.style.top=`${y}px`;if(miniKind==='goal')aimX=x/r.width}
-function hitMini(){if(!miniRunning)return;miniScore++;$('#miniScore').textContent=miniScore;placeMiniObject();$('#miniStatus').textContent=miniKind==='goal'?'GOL! Yeni hedefe nişan al!':'Güzel dokunuş! Topu sektir!'}target.addEventListener('click',hitMini);ball.addEventListener('click',hitMini);
-function moveAim(dir){if(!miniRunning||miniKind!=='goal')return;aimX=Math.max(.15,Math.min(.85,aimX+dir*.06));const r=miniArea.getBoundingClientRect();target.style.left=`${aimX*r.width}px`;$('#miniStatus').textContent='Nişan ayarlandı. Space veya Enter ile şut çek!'}
-function endMini(){if(!miniRunning)return;miniRunning=false;clearInterval(miniTimer);clearInterval(moveTimer);$('#activeGameView').hidden=true;$('#resultView').hidden=false;$('#closeModal').hidden=true;$('#miniResult').textContent=`Süre doldu! ${miniScore} isabet. ${miniScore>=3?'Ödül: +2 kupa ve Altın Krampon.':'Ödül: +1 kupa puanı.'}`;$('#continueButton').textContent=practiceMode?'ANA MENÜYE DÖN':'TAHTAYA DÖN'}
-$$('[data-minigame]').forEach(b=>b.addEventListener('click',()=>startMini(b.dataset.minigame,false)));$('#continueButton').addEventListener('click',()=>{const practice=practiceMode,score=miniScore,kind=miniKind,cb=modalCallback;hideModal();if(practice){modalCallback=null;showScreen('home')}else if(cb){modalCallback=null;cb(score,`${players[current].name} · ${kind==='goal'?'Şut Zamanlaması':'Top Sektirme'}`)}});
-$('#closeModal').addEventListener('click',()=>{if(miniRunning)return;hideModal();if(modalCallback){modalCallback=null;nextTurn()}});modal.addEventListener('click',e=>{if(e.target===modal&&!miniRunning){hideModal();if(modalCallback){modalCallback=null;nextTurn()}}});
-$$('[data-practice]').forEach(b=>b.addEventListener('click',()=>{showScreen('home');practiceMode=true;modalCallback=null;startMini(b.dataset.practice,true)}));
-window.addEventListener('keydown',e=>{if(modal.classList.contains('open')){if(!miniRunning)return;if(['Space','Enter','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(e.code==='ArrowLeft'||e.key.toLowerCase()==='a')moveAim(-1);else if(e.code==='ArrowRight'||e.key.toLowerCase()==='d')moveAim(1);else hitMini()}return}if($('#cup').classList.contains('active')&&matchActive&&!players[current]?.bot&&(e.code==='Space'||e.code==='Enter')){e.preventDefault();rollDice()}});
-})();
-</script>
+
+    <!-- ANA MENU -->
+    <section id="menu" class="screen active">
+        <div class="box">
+            <h1>AFKO LAB</h1>
+            <p class="info" id="global-info">Hazır | Ortak Kupa: 0 | Derbi Şamar Puanı: 0</p>
+            <div class="row">
+                <div class="card" id="open-party">
+                    <h3>Futbol Parti Kupası</h3>
+                    <p>Stickman Party mantığı: Zar at, 4 kişi (seçilebilir bot) yarış, ödül kazan ve kullan, futbol mini oyunlarını oyna.</p>
+                </div>
+                <div class="card" id="open-slap">
+                    <h3>Derbi Şamarı</h3>
+                    <p>Klasik şamar kapışması. Zamanlamayı tuttur, şamarı patlat, puan ve ödül topla.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUTBOL PARTI KUPASI -->
+    <section id="party" class="screen">
+        <div class="box">
+            <button class="btn btn-alt" id="party-back">Ana Menü</button>
+            <h2>Futbol Parti Kupası</h2>
+            <div style="margin-top:10;">
+                <span>Bot Sayısı (Toplam 4 Kişi): </span>
+                <button class="btn bot-btn" data-bots="0">0 Bot</button>
+                <button class="btn bot-btn" data-bots="1">1 Bot</button>
+                <button class="btn bot-btn" data-bots="2">2 Bot</button>
+                <button class="btn bot-btn" data-bots="3">3 Bot</button>
+                <button class="btn" id="start-party">Yeni Maç Başlat</button>
+            </div>
+            <div class="info" id="party-status">Bot sayısını seç ve Yeni Maç Başlat'a bas.</div>
+            <div id="party-players" class="row"></div>
+            <div style="margin-top:10; text-align:center;">
+                <button class="btn" id="roll-btn">Zar At (Space)</button>
+                <button class="btn btn-alt" id="use-boost-btn">Ödül Kullan: +2 Kare</button>
+                <button class="btn btn-alt" id="use-double-btn">Ödül Kullan: Çift Zar</button>
+                <button class="btn btn-alt" id="play-mini-btn">Mini Oyun Aç</button>
+            </div>
+        </div>
+
+        <div class="board" id="board"></div>
+
+        <div class="box" id="mini-box" style="display:none;">
+            <h3 id="mini-title">Futbol Mini Oyunu</h3>
+            <p id="mini-desc">Hedefe tıkla veya tuşa bas!</p>
+            <div style="margin:12 auto; text-align:center;">
+                <button class="mini-target" id="mini-target">GOL</button>
+            </div>
+            <p id="mini-score">Skor: 0 | Süre: 6</p>
+            <button class="btn btn-alt" id="close-mini">Tahtaya Dön</button>
+        </div>
+    </section>
+
+    <!-- DERBI SAMARI -->
+    <section id="slap" class="screen">
+        <div class="box">
+            <button class="btn btn-alt" id="slap-back">Ana Menü</button>
+            <h2>Derbi Şamarı</h2>
+            <div class="info" id="slap-status">Güç barı ortadayken ŞAMAR AT (Space / Tıkla)!</div>
+            <div class="slap-area">
+                <div class="fighter" id="f-left">EV SAHİBİ<br><span id="slap-p1">0</span></div>
+                <div id="meter">Güç: 50</div>
+                <div class="fighter" id="f-right">RAKİP<br><span id="slap-p2">0</span></div>
+            </div>
+            <div style="text-align:center;">
+                <button class="btn" id="slap-btn">ŞAMAR AT (Space)</button>
+                <button class="btn btn-alt" id="slap-reset">Sıfırla</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        var sharedCup = 0;
+        var slapPoints = 0;
+        var botCount = 2;
+        var players = [];
+        var turnIndex = 0;
+        var doubleRollActive = false;
+        var miniType = 0;
+        var miniScore = 0;
+        var miniTimer = null;
+        var miniLeft = 6;
+
+        var tileTypes = [
+            "Başlangıç", "Mini Oyun", "Kupa +1", "Kart -1",
+            "Mini Oyun", "Ödül +1", "Kupa +1", "Mini Oyun",
+            "Kart -1", "Kupa +2", "Mini Oyun", "Final"
+        ];
+
+        function showScreen(id) {
+            var screens = document.getElementsByClassName("screen");
+            for (var i = 0; i < screens.length; i++) {
+                screens[i].classList.remove("active");
+            }
+            document.getElementById(id).classList.add("active");
+            updateGlobalInfo();
+        }
+
+        function updateGlobalInfo() {
+            document.getElementById("global-info").innerText =
+                "Aktif | Toplam Kupa: " + sharedCup + " | Derbi Şamar Puanı: " + slapPoints;
+        }
+
+        document.getElementById("open-party").addEventListener("click", function() {
+            showScreen("party");
+            if (players.length === 0) setupParty();
+        });
+        document.getElementById("open-slap").addEventListener("click", function() {
+            showScreen("slap");
+        });
+        document.getElementById("party-back").addEventListener("click", function() {
+            stopMini();
+            showScreen("menu");
+        });
+        document.getElementById("slap-back").addEventListener("click", function() {
+            showScreen("menu");
+        });
+
+        var botButtons = document.getElementsByClassName("bot-btn");
+        for (var b = 0; b < botButtons.length; b++) {
+            botButtons[b].addEventListener("click", function() {
+                botCount = parseInt(this.getAttribute("data-bots"), 10);
+                setupParty();
+            });
+        }
+        document.getElementById("start-party").addEventListener("click", setupParty);
+
+        function setupParty() {
+            stopMini();
+            players = [];
+            var humanCount = 4 - botCount;
+            for (var i = 0; i < 4; i++) {
+                var isBot = i >= humanCount;
+                players.push({
+                    id: i,
+                    name: isBot ? ("Bot " + (i - humanCount + 1)) : ("Oyuncu " + (i + 1)),
+                    isBot: isBot,
+                    pos: 0,
+                    cups: 0,
+                    rewards: 1
+                });
+            }
+            turnIndex = 0;
+            doubleRollActive = false;
+            renderBoard();
+            renderPlayers();
+            setPartyStatus("Maç başladı! " + botCount + " bot seçildi. Sıra: " + players[0].name);
+            checkBotTurn();
+        }
+
+        function setPartyStatus(msg) {
+            document.getElementById("party-status").innerText = msg;
+        }
+
+        function renderPlayers() {
+            var wrap = document.getElementById("party-players");
+            wrap.innerHTML = "";
+            for (var i = 0; i < players.length; i++) {
+                var p = players[i];
+                var activeMark = (i === turnIndex) ? " [SIRA]" : "";
+                var card = document.createElement("div");
+                card.className = "card";
+                card.style.width = 160;
+                card.innerHTML = "<strong>" + p.name + activeMark + "</strong><br>" +
+                    "Kare: " + p.pos + "<br>" +
+                    "Kupa: " + p.cups + "<br>" +
+                    "Ödül: " + p.rewards;
+                wrap.appendChild(card);
+            }
+        }
+
+        function renderBoard() {
+            var board = document.getElementById("board");
+            board.innerHTML = "";
+            for (var t = 0; t < tileTypes.length; t++) {
+                var cell = document.createElement("div");
+                cell.className = "tile";
+                cell.innerHTML = "<strong>" + (t + 1) + ". " + tileTypes[t] + "</strong><div class='tokens' id='tok-" + t + "'></div>";
+                board.appendChild(cell);
+            }
+            for (var p = 0; p < players.length; p++) {
+                var tok = document.createElement("span");
+                tok.className = "tok p" + p;
+                tok.innerText = (p + 1);
+                var holder = document.getElementById("tok-" + players[p].pos);
+                if (holder) holder.appendChild(tok);
+            }
+        }
+
+        function rollDiceAction() {
+            if (players.length === 0) setupParty();
+            var p = players[turnIndex];
+            var d1 = Math.floor(Math.random() * 6) + 1;
+            var totalMove = d1;
+            var text = p.name + " zar attı: " + d1;
+            if (doubleRollActive) {
+                var d2 = Math.floor(Math.random() * 6) + 1;
+                totalMove = Math.max(d1, d2);
+                doubleRollActive = false;
+                text = p.name + " çift zar attı (" + d1 + " ve " + d2 + "), yüksek olan " + totalMove + " seçildi";
+            }
+            movePlayer(p, totalMove, text);
+        }
+
+        function movePlayer(p, steps, prefixText) {
+            p.pos = (p.pos + steps) % tileTypes.length;
+            var type = tileTypes[p.pos];
+            var msg = prefixText + " -> " + (p.pos + 1) + ". kare (" + type + ").";
+
+            if (type === "Kupa +1") {
+                p.cups += 1;
+                sharedCup += 1;
+                msg += " +1 Kupa kazandı!";
+            } else if (type === "Kupa +2") {
+                p.cups += 2;
+                sharedCup += 2;
+                msg += " +2 Kupa kazandı!";
+            } else if (type === "Ödül +1") {
+                p.rewards += 1;
+                msg += " +1 Ödül kazandı!";
+            } else if (type === "Kart -1") {
+                p.pos = (p.pos - 1 + tileTypes.length) % tileTypes.length;
+                msg += " Sarı kart! 1 kare geri gitti.";
+            } else if (type === "Final") {
+                p.cups += 2;
+                sharedCup += 2;
+                msg += " Final karesi! +2 Kupa!";
+            }
+
+            renderBoard();
+            renderPlayers();
+            updateGlobalInfo();
+            setPartyStatus(msg);
+
+            if (type === "Mini Oyun" && !p.isBot) {
+                startMiniGame();
+                return;
+            } else if (type === "Mini Oyun" && p.isBot) {
+                p.cups += 1;
+                sharedCup += 1;
+                setPartyStatus(msg + " " + p.name + " mini oyunu bitirdi ve +1 Kupa aldı!");
+            }
+
+            nextTurn();
+        }
+
+        function nextTurn() {
+            turnIndex = (turnIndex + 1) % players.length;
+            renderPlayers();
+            checkBotTurn();
+        }
+
+        function checkBotTurn() {
+            if (players.length === 0) return;
+            var current = players[turnIndex];
+            if (current && current.isBot && document.getElementById("party").classList.contains("active")) {
+                setTimeout(function() {
+                    if (players[turnIndex] && players[turnIndex].isBot) {
+                        rollDiceAction();
+                    }
+                }, 700);
+            }
+        }
+
+        document.getElementById("roll-btn").addEventListener("click", function() {
+            if (players.length > 0 && !players[turnIndex].isBot) {
+                rollDiceAction();
+            }
+        });
+
+        document.getElementById("use-boost-btn").addEventListener("click", function() {
+            if (players.length === 0 || players[turnIndex].isBot) return;
+            var p = players[turnIndex];
+            if (p.rewards > 0) {
+                p.rewards -= 1;
+                movePlayer(p, 2, p.name + " ödül kullandı (+2 Kare)");
+            } else {
+                setPartyStatus("Kullanılacak ödül yok.");
+            }
+        });
+
+        document.getElementById("use-double-btn").addEventListener("click", function() {
+            if (players.length === 0 || players[turnIndex].isBot) return;
+            var p = players[turnIndex];
+            if (p.rewards > 0) {
+                p.rewards -= 1;
+                doubleRollActive = true;
+                renderPlayers();
+                setPartyStatus(p.name + " Çift Zar ödülünü açtı! Şimdi Zar At.");
+            } else {
+                setPartyStatus("Kullanılacak ödül yok.");
+            }
+        });
+
+        document.getElementById("play-mini-btn").addEventListener("click", function() {
+            startMiniGame();
+        });
+
+        function startMiniGame() {
+            stopMini();
+            miniType = miniType === 0 ? 1 : 0;
+            miniScore = 0;
+            miniLeft = 6;
+            document.getElementById("mini-box").style.display = "block";
+            document.getElementById("mini-title").innerText =
+                miniType === 0 ? "Mini Oyun 1: Hedef Vuruş (Futbol)" : "Mini Oyun 2: Top Sektirme Refleksi";
+            document.getElementById("mini-desc").innerText =
+                miniType === 0 ? "Hedefe tıkla veya Space'e bas!" : "Top sektirmek için butona veya Space'e bas!";
+            document.getElementById("mini-score").innerText = "Skor: 0 | Süre: 6";
+
+            miniTimer = setInterval(function() {
+                miniLeft -= 1;
+                document.getElementById("mini-score").innerText = "Skor: " + miniScore + " | Süre: " + miniLeft;
+                if (miniLeft <= 0) {
+                    finishMiniGame();
+                }
+            }, 1000);
+        }
+
+        function hitMiniTarget() {
+            if (document.getElementById("mini-box").style.display === "none") return;
+            miniScore += 1;
+            var btn = document.getElementById("mini-target");
+            btn.innerText = miniType === 0 ? "GOL!" : "SEK!";
+            document.getElementById("mini-score").innerText = "Skor: " + miniScore + " | Süre: " + miniLeft;
+        }
+
+        function finishMiniGame() {
+            stopMini();
+            document.getElementById("mini-box").style.display = "none";
+            if (players.length > 0) {
+                var p = players[turnIndex];
+                if (miniScore >= 3) {
+                    p.cups += 1;
+                    p.rewards += 1;
+                    sharedCup += 1;
+                    setPartyStatus(p.name + " mini oyunda " + miniScore + " puan yaptı! +1 Kupa ve +1 Ödül kazandı.");
+                } else {
+                    setPartyStatus(p.name + " mini oyunu " + miniScore + " puanla bitirdi.");
+                }
+                renderPlayers();
+                updateGlobalInfo();
+                nextTurn();
+            }
+        }
+
+        function stopMini() {
+            if (miniTimer) {
+                clearInterval(miniTimer);
+                miniTimer = null;
+            }
+        }
+
+        document.getElementById("mini-target").addEventListener("click", hitMiniTarget);
+        document.getElementById("close-mini").addEventListener("click", finishMiniGame);
+
+        // DERBI SAMARI
+        var slapP1 = 0;
+        var slapP2 = 0;
+        var meterVal = 50;
+        var meterDir = 4;
+
+        setInterval(function() {
+            meterVal += meterDir;
+            if (meterVal >= 100) {
+                meterVal = 100;
+                meterDir = -4;
+            } else if (meterVal <= 0) {
+                meterVal = 0;
+                meterDir = 4;
+            }
+            var m = document.getElementById("meter");
+            if (m) m.innerText = "Güç: " + meterVal;
+        }, 40);
+
+        function doSlap() {
+            var power = 100 - Math.abs(50 - meterVal);
+            var gain = power >= 70 ? 2 : 1;
+            slapP1 += gain;
+            slapPoints += gain;
+            if (power >= 80) {
+                sharedCup += 1;
+            }
+            document.getElementById("slap-p1").innerText = slapP1;
+            document.getElementById("f-right").classList.add("hit");
+            document.getElementById("slap-status").innerText =
+                "Şamar patladı! Güç: " + power + " | +" + gain + " Puan";
+            setTimeout(function() {
+                document.getElementById("f-right").classList.remove("hit");
+                var botGain = Math.floor(Math.random() * 2) + 1;
+                slapP2 += botGain;
+                document.getElementById("slap-p2").innerText = slapP2;
+            }, 350);
+            updateGlobalInfo();
+        }
+
+        document.getElementById("slap-btn").addEventListener("click", doSlap);
+        document.getElementById("slap-reset").addEventListener("click", function() {
+            slapP1 = 0;
+            slapP2 = 0;
+            document.getElementById("slap-p1").innerText = 0;
+            document.getElementById("slap-p2").innerText = 0;
+            document.getElementById("slap-status").innerText = "Sıfırlandı.";
+        });
+
+        window.addEventListener("keydown", function(e) {
+            if (e.code === "Space") {
+                if (document.getElementById("mini-box").style.display !== "none") {
+                    e.preventDefault();
+                    hitMiniTarget();
+                } else if (document.getElementById("party").classList.contains("active")) {
+                    e.preventDefault();
+                    if (players.length > 0 && !players[turnIndex].isBot) {
+                        rollDiceAction();
+                    }
+                } else if (document.getElementById("slap").classList.contains("active")) {
+                    e.preventDefault();
+                    doSlap();
+                }
+            }
+        });
+    </script>
 </body>
 </html>
